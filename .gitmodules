@@ -1,0 +1,3 @@
+[submodule "lib/rdrd-kicad-library"]
+	path = lib/rdrd-kicad-library
+	url = https://github.com/ronalddijks/rdrd-kicad-library.git
