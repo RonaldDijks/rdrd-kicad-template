@@ -45,6 +45,12 @@ The script locates the `.kicad_pro` file automatically (the project files can ha
 
 The build runs ERC and DRC first (including schematic parity) and fails on any warning or violation, so the generated outputs always match a clean design. Inner copper layers are detected from the board file automatically, so the script works for boards with any layer count.
 
+Pass `--checks-only` to run just the ERC/DRC checks (and skip the fabrication outputs), which is what CI uses on every push and pull request to `main`:
+
+```bash
+bun build.ts --checks-only
+```
+
 ## License
 
 © 2026 RDRD
