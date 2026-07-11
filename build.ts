@@ -6,10 +6,14 @@ import path from "path";
 
 async function main() {
   const project = await resolveProject();
+  const checksOnly = process.argv.includes("--checks-only");
 
   await step("Cleaning build directory", () => deletePreviousBuild(project));
   await step("Electrical rules check", () => checkElectricalRules(project));
   await step("Design rules check", () => checkDesignRules(project));
+
+  if (checksOnly) return;
+
   await step("Schematic PDF", () => generateSchematic(project));
   await step("JLCPCB BOM", () => generateJlcpcbBom(project));
   await step("Gerber files", () => generateGerberFiles(project));
