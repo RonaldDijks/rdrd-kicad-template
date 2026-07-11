@@ -1,0 +1,43 @@
+name: Build fabrication outputs
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install KiCad
+        run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
+          sudo apt-get update
+          sudo apt-get install --yes kicad
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Run build
+        run: bun build.ts
+
+      - name: Attach outputs to release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/*.pdf
+            build/bom_JLCPCB.csv
+            build/positions_JLCPCB.csv
+            build/*.zip
+            build/*.step
+            build/*.png
+            build/*.rpt
